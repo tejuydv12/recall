@@ -1,0 +1,31 @@
+@import "tailwindcss" source(none);
+@source "./index.html";
+@source "./script.js";
+
+@theme {
+  --font-sans: "Gabarito", system-ui, sans-serif;
+  --color-mist: #e6e4fb;
+  --color-indigo: #2a1f8f;
+  --color-indigo-dark: #1c1466;
+  --color-sun: #ffe14d;
+}
+
+@layer base {
+  [hidden] { display: none !important; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #1c1466; outline-offset: 3px; }
+}
+
+@layer components {
+  .btn { border-radius: 0.75rem; background: var(--color-indigo); color: #fff; padding: 0.65rem 1.5rem; font-weight: 600; }
+  .btn:hover { background: var(--color-indigo-dark); }
+  .btn:disabled { background: #d5d2ef; color: #4d4690; cursor: default; }
+  .btn-quiet { border-radius: 0.75rem; border: 2px solid var(--color-indigo); padding: 0.4rem 1rem; font-weight: 600; }
+  .btn-quiet:hover { background: #fff; }
+  .input { border: 1px solid #7a73b8; border-radius: 0.75rem; background: #fff; padding: 0.6rem 0.9rem; }
+  .flashcard { flex: 1; min-height: 18rem; width: 100%; border-radius: 2rem; background: #fff; padding: 2rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .grade { border-radius: 1rem; padding: 0.9rem; font-weight: 600; background: var(--color-indigo); color: #fff; }
+  .grade:hover { background: var(--color-indigo-dark); }
+  .grade[data-grade="good"] { background: var(--color-sun); color: var(--color-indigo-dark); }
+  .grade[data-grade="good"]:hover { background: #ffd500; }
+}

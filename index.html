@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recall · Flashcards that time themselves</title>
+    <meta name="description" content="Spaced repetition flashcards for exam prep. Saves on your device." />
+    <meta name="theme-color" content="#2a1f8f" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232a1f8f'/><rect x='24' y='32' width='52' height='38' rx='6' fill='%23ffe14d'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="tailwind.css" />
+  </head>
+  <body class="min-h-dvh bg-mist font-sans text-lg text-indigo antialiased">
+    <div class="mx-auto flex min-h-dvh max-w-5xl flex-col px-5 py-6">
+      <header class="flex flex-wrap items-center justify-between gap-3">
+        <h1 class="text-3xl font-bold">Recall</h1>
+        <div id="homeTools" class="flex flex-wrap gap-2">
+          <button id="exportBtn" type="button" class="btn-quiet">Save backup</button>
+          <label class="btn-quiet cursor-pointer focus-within:outline-3 focus-within:outline-indigo">Load backup<input id="importFile" type="file" accept="application/json,.json" class="sr-only" /></label>
+        </div>
+        <button id="backBtn" type="button" hidden class="btn-quiet">All decks</button>
+      </header>
+      <p id="notice" role="status" aria-live="polite" class="min-h-8 pt-2 font-medium"></p>
+
+      <main id="home" class="grid gap-10 py-4">
+        <section aria-labelledby="decksTitle">
+          <h2 id="decksTitle" class="text-2xl font-semibold">Your decks</h2>
+          <ul id="decks" class="mt-4 grid gap-4 sm:grid-cols-2"></ul>
+        </section>
+        <section aria-labelledby="weekTitle">
+          <h2 id="weekTitle" class="text-2xl font-semibold">Reviews this week</h2>
+          <ol id="week" class="mt-4 grid h-48 grid-cols-7 items-end gap-2 sm:gap-4"></ol>
+        </section>
+        <section aria-labelledby="newTitle">
+          <h2 id="newTitle" class="text-2xl font-semibold">Add cards</h2>
+          <form id="addForm" class="mt-4 grid gap-4 rounded-3xl bg-white p-6">
+            <div><label for="deckName" class="font-medium">Deck</label><input id="deckName" list="deckNames" maxlength="60" class="input mt-1 w-full" placeholder="Pick a deck or name a new one" /><datalist id="deckNames"></datalist></div>
+            <div><label for="lines" class="font-medium">Cards, one per line: question | answer</label>
+              <textarea id="lines" rows="4" class="input mt-1 w-full" placeholder="What does DNS do? | Turns domain names into IP addresses"></textarea></div>
+            <div><button class="btn">Add cards</button></div>
+          </form>
+        </section>
+      </main>
+
+      <main id="study" hidden class="flex flex-1 flex-col gap-6 py-4">
+        <div class="flex items-baseline justify-between gap-4"><h2 id="studyName" class="text-2xl font-semibold"></h2><p id="left"></p></div>
+        <button id="card" type="button" class="flashcard" aria-live="polite">
+          <span id="front" class="text-2xl font-semibold sm:text-4xl"></span>
+          <span id="back" hidden class="mt-8 block border-t-4 border-sun pt-8 text-xl sm:text-2xl"></span>
+          <span id="hint" class="mt-8 block text-base">Think of the answer, then press to check</span>
+        </button>
+        <div id="grades" hidden role="group" aria-label="How well did you remember?" class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+        <div id="done" hidden class="grid flex-1 place-content-center gap-5 text-center"><p id="doneText" class="text-3xl font-semibold"></p><div><button id="doneBtn" type="button" class="btn">Back to decks</button></div></div>
+        <p id="keys" class="hidden text-base sm:block">Keyboard: Space shows the answer, 1 to 4 grades it.</p>
+      </main>
+    </div>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
